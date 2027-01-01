@@ -157,6 +157,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Check the Gradle wrapper
+        # The wrapper jar runs on the build machine, so it must be one that Gradle itself published.
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, urllib.request
+          mine = hashlib.sha256(open("android/gradle/wrapper/gradle-wrapper.jar", "rb").read()).hexdigest()
+          get = lambda url: urllib.request.urlopen(url, timeout=30).read().decode()
+          versions = [v for v in json.loads(get("https://services.gradle.org/versions/all")) if v.get("wrapperChecksumUrl") and not v.get("snapshot")]
+          for v in versions[:80]:
+              if get(v["wrapperChecksumUrl"]).strip() == mine:
+                  print("Gradle wrapper matches Gradle", v["version"]); break
+          else:
+              raise SystemExit("gradle-wrapper.jar does not match any jar that Gradle published: " + mine)
+          PY
       - name: Build the core
         run: |
           rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android

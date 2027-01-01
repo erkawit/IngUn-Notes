@@ -46,9 +46,17 @@ impl App {
         let config = Config { data: dir.clone(), kind: std::env::consts::OS.into(), thai: platform::is_thai() };
         let core = Core::start(config, Box::new(move |m| drop(say.send_event(Msg::Say(m.clone())))));
         let icon = include_bytes!(concat!(env!("OUT_DIR"), "/icon.rgba")).to_vec();
+        // Tests take pictures at the size of a phone too.
+        let (width, height) = if cfg!(feature = "testing")
+            && let Some((w, h)) = std::env::var("INGUN_SIZE").ok().and_then(|s| s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))))
+        {
+            (w, h)
+        } else {
+            (1100.0, 720.0)
+        };
         let window = WindowBuilder::new()
             .with_title("IngUn Notes")
-            .with_inner_size(LogicalSize::new(1100.0, 720.0))
+            .with_inner_size(LogicalSize::new(width, height))
             .with_min_inner_size(LogicalSize::new(380.0, 480.0))
             .with_window_icon(Icon::from_rgba(icon, 64, 64).ok())
             .build(events)
