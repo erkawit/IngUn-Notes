@@ -186,7 +186,11 @@ jobs:
           INGUN_KEY_ALIAS: ${{ secrets.INGUN_KEY_ALIAS }}
         run: |
           if [ -n "$INGUN_KEYSTORE_DATA" ]; then
-            echo "$INGUN_KEYSTORE_DATA" | base64 -d > "$RUNNER_TEMP/release.jks"
+            # A secret pasted from the clipboard can carry spaces or Windows line ends, which base64 rejects.
+            printf '%s' "$INGUN_KEYSTORE_DATA" | tr -d ' \t\r\n' | base64 -d > "$RUNNER_TEMP/release.jks" \
+              || { echo "::error::INGUN_KEYSTORE_DATA is not the base64 text of a .jks file. Copy it again and replace the secret."; exit 1; }
+            keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$INGUN_KEYSTORE_PASSWORD" -alias "$INGUN_KEY_ALIAS" > /dev/null \
+              || { echo "::error::The keystore opened, but INGUN_KEYSTORE_PASSWORD or INGUN_KEY_ALIAS does not match it."; exit 1; }
             export INGUN_KEYSTORE="$RUNNER_TEMP/release.jks"
           fi
           ./gradlew --console=plain :app:lintRelease :app:assembleRelease || { cat app/build/reports/lint-results-release.txt 2>/dev/null; exit 1; }
