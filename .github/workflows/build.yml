@@ -1,0 +1,217 @@
+name: Build
+
+on:
+  pull_request:
+    paths-ignore: ["website/**", "**.md"]
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["website/**", "**.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  PYTHONIOENCODING: utf-8
+  # Signing in to Google Drive needs IngUn Notes registered with Google as a "Desktop app" client.
+  # Without these secrets the app builds and works, with the Google Drive button switched off.
+  GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+  GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests
+        run: cargo test --locked --workspace --exclude ingun-android
+        env:
+          INGUN_VAULT_FILES: "1"
+      - name: Build for the tests
+        run: cargo build --locked -p ingun-notes --features testing
+      - name: Use the app
+        run: python desktop/tests/app.py target/debug/ingun-notes.exe
+        timeout-minutes: 8
+      - name: Package
+        shell: pwsh
+        run: |
+          cargo build --locked --release -p ingun-notes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/ingun-notes.exe dist/IngUnNotes.exe
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          & $iscc "/DVersion=$version" desktop/package/windows.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item dist/IngUnNotes.exe dist/IngUn-Notes-Portable-x64.exe
+          Get-ChildItem dist
+      # The app must run on a Windows that has no Visual C++ runtime, or an older one, without asking for
+      # VCRUNTIME140.dll or VCRUNTIME140_1.dll. .cargo/config.toml builds the runtime into the program.
+      - name: Needs no Visual C++ runtime
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
+          & $dumpbin.FullName /nologo /dependents dist/IngUnNotes.exe | Tee-Object -FilePath deps.txt
+          if (Select-String -Path deps.txt -Pattern 'VCRUNTIME|MSVCP|api-ms-win-crt|ucrtbase' -Quiet) { throw "The app would need the Visual C++ runtime" }
+          Remove-Item dist/IngUnNotes.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist
+
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests
+        run: cargo test --locked --workspace --exclude ingun-android
+        env:
+          INGUN_VAULT_FILES: "1"
+      - name: Use the app
+        run: |
+          cargo build --locked -p ingun-notes --features testing
+          desktop/package/macos.sh target/debug/ingun-notes target/e2e
+          python3 desktop/tests/app.py "target/e2e/IngUn Notes.app/Contents/MacOS/ingun-notes"
+        timeout-minutes: 8
+      - name: Package
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          for target in x86_64-apple-darwin aarch64-apple-darwin; do
+            cargo build --locked --release -p ingun-notes --target $target
+          done
+          mkdir -p dist stage
+          lipo -create -output stage/ingun-notes target/{x86_64,aarch64}-apple-darwin/release/ingun-notes
+          desktop/package/macos.sh stage/ingun-notes stage
+          python3 -m venv venv
+          venv/bin/pip install --quiet dmgbuild==1.6.7
+          venv/bin/dmgbuild -s desktop/package/dmg.py -D "app=stage/IngUn Notes.app" "IngUn Notes" dist/IngUn-Notes-macOS-universal.dmg
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist
+
+  linux:
+    # The oldest system that the packages should run on.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install what the window and the tests need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libdbus-1-dev xvfb dbus-x11 imagemagick desktop-file-utils fonts-thai-tlwg
+      - name: Unit tests
+        run: cargo test --locked --workspace --exclude ingun-android
+        env:
+          INGUN_VAULT_FILES: "1"
+      - name: Use the app
+        run: |
+          cargo build --locked -p ingun-notes --features testing
+          xvfb-run -a -s "-screen 0 1200x800x24" dbus-run-session python3 desktop/tests/app.py target/debug/ingun-notes shots
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-linux
+          path: shots
+      - name: Package
+        run: |
+          cargo build --locked --release -p ingun-notes
+          desktop/package/linux.sh target/release/ingun-notes dist
+          desktop-file-validate desktop/package/ingun-notes.desktop
+          sudo apt-get install -y ./dist/IngUn-Notes-Linux-x64.deb
+          ingun-notes --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: dist
+
+  # Fails when a library in use has a known security problem.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo install cargo-audit --locked && cargo audit
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build the core
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          cargo install cargo-ndk --locked
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo ndk --platform 26 -t arm64-v8a -t armeabi-v7a -t x86_64 -o android/app/src/main/jniLibs build --locked --release -p ingun-android
+          ls -l android/app/src/main/jniLibs/*
+      - name: Build the app
+        working-directory: android
+        env:
+          INGUN_KEYSTORE_DATA: ${{ secrets.INGUN_KEYSTORE_DATA }}
+          INGUN_KEYSTORE_PASSWORD: ${{ secrets.INGUN_KEYSTORE_PASSWORD }}
+          INGUN_KEY_ALIAS: ${{ secrets.INGUN_KEY_ALIAS }}
+        run: |
+          if [ -n "$INGUN_KEYSTORE_DATA" ]; then
+            echo "$INGUN_KEYSTORE_DATA" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export INGUN_KEYSTORE="$RUNNER_TEMP/release.jks"
+          fi
+          ./gradlew --console=plain :app:lintRelease :app:assembleRelease || { cat app/build/reports/lint-results-release.txt 2>/dev/null; exit 1; }
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/IngUn-Notes-Android.apk
+          rm -f "$RUNNER_TEMP/release.jks"
+          ls -l ../dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos, linux, android, audit]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: "{windows,macos,linux,android}"
+          merge-multiple: true
+          path: dist
+      # An app signed with a passing debug key could never be updated, so it is not published.
+      - name: Leave out Android when it has no signing key
+        env:
+          INGUN_KEYSTORE_DATA: ${{ secrets.INGUN_KEYSTORE_DATA }}
+        run: if [ -z "$INGUN_KEYSTORE_DATA" ]; then rm -f dist/*.apk; fi
+      - name: Describe it for the apps that look for updates
+        run: |
+          python3 package/update.py dist "${GITHUB_REF_NAME#v}" notes.md
+          (cd dist && sha256sum IngUn-Notes-* > SHA256SUMS.txt)
+      - name: Publish
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "IngUn Notes ${GITHUB_REF_NAME#v}" --notes ""
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest --notes-file notes.md

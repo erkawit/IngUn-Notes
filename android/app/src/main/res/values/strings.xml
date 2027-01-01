@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">IngUn Notes</string>
+    <string name="no_browser">No browser to open this with</string>
+    <string name="share_with">Share the note</string>
+</resources>

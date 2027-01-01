@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IngUn Notes</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header id="top">
+  <button class="icon" id="menuButton" type="button"></button>
+  <img src="logo.png" alt="" width="40" height="40">
+  <b class="name">IngUn <span>Notes</span></b>
+  <label class="search"><span id="searchIcon"></span><input id="q" type="search" autocomplete="off" spellcheck="false"></label>
+  <button class="icon" id="viewButton" type="button"></button>
+  <button class="icon" id="syncButton" type="button"></button>
+</header>
+<div id="middle">
+  <nav id="side"></nav>
+  <main id="page" tabindex="-1"></main>
+</div>
+<button id="fab" type="button" hidden></button>
+<div id="toast" role="status" hidden></div>
+<dialog id="editor"></dialog>
+<dialog id="ask"></dialog>
+<div id="menu" role="menu" hidden></div>
+<script src="text.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
