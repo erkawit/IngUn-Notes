@@ -40,8 +40,8 @@ NOTES = [
 class App:
     def __init__(self, theme, size):
         self.profile = pathlib.Path(tempfile.mkdtemp(prefix="ingun-shots-"))
-        (self.profile / "notes.json").write_text(json.dumps(NOTES, ensure_ascii=False))
-        (self.profile / "settings.json").write_text(json.dumps({"lang": "th", "theme": theme, "updates": False}))
+        (self.profile / "notes.json").write_text(json.dumps(NOTES, ensure_ascii=False), encoding="utf-8")
+        (self.profile / "settings.json").write_text(json.dumps({"lang": "th", "theme": theme, "updates": False}), encoding="utf-8")
         self.size = size
         env = {k: v for k, v in os.environ.items() if "proxy" not in k.lower()} | {"INGUN_PROFILE": str(self.profile), "INGUN_VAULT_FILES": "1", "INGUN_SIZE": f"{size[0]}x{size[1]}", "INGUN_GOOGLE_ID": "shots"}
         self.process = subprocess.Popen([program], env=env, stderr=subprocess.DEVNULL)
@@ -55,11 +55,11 @@ class App:
         (self.profile / "did").unlink(missing_ok=True)
         script = script.strip()
         body = script[:-3] + "; return 1" if script.endswith("; 1") else "return " + script
-        (self.profile / "do.new").write_text(f"JSON.stringify((() => {{ {body}; }})())")
+        (self.profile / "do.new").write_text(f"JSON.stringify((() => {{ {body}; }})())", encoding="utf-8")
         (self.profile / "do.new").rename(self.profile / "do")
         for _ in range(100):
             try:
-                value = json.loads((self.profile / "did").read_text())
+                value = json.loads((self.profile / "did").read_text(encoding="utf-8"))
                 return json.loads(value) if isinstance(value, str) else value
             except (FileNotFoundError, json.JSONDecodeError):
                 time.sleep(0.05)

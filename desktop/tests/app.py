@@ -160,7 +160,7 @@ class App:
     def __init__(self, name, lang="th", theme="light"):
         self.profile = work / name
         self.profile.mkdir()
-        (self.profile / "settings.json").write_text(json.dumps({"lang": lang, "theme": theme}))
+        (self.profile / "settings.json").write_text(json.dumps({"lang": lang, "theme": theme}), encoding="utf-8")
         self.process = subprocess.Popen([program], env=environment | {"INGUN_PROFILE": str(self.profile)})
         self.until("the window", lambda: self.run("document.querySelector('#page') && window.receive ? 1 : 0") == 1, 40)
         self.run("window.__said = []; const r = window.receive; window.receive = (m) => { window.__said.push(m); r(m); }; 1")
@@ -170,12 +170,12 @@ class App:
         # The page allows no eval, so a script that does more than give a value ends with "; 1", which becomes a return.
         script = script.strip()
         body = script[:-3] + "; return 1" if script.endswith("; 1") else "return " + script
-        (self.profile / "do.new").write_text(f"JSON.stringify((() => {{ {body}; }})())")
+        (self.profile / "do.new").write_text(f"JSON.stringify((() => {{ {body}; }})())", encoding="utf-8")
         (self.profile / "do.new").rename(self.profile / "do")
         end = time.time() + seconds
         while time.time() < end:
             try:
-                text = (self.profile / "did").read_text()
+                text = (self.profile / "did").read_text(encoding="utf-8")
                 value = json.loads(text)
                 return json.loads(value) if isinstance(value, str) else value
             except (FileNotFoundError, json.JSONDecodeError):
@@ -229,8 +229,8 @@ a.run("""(() => { const d = document.querySelector('#editor');
   ['นม', 'ไข่', 'ขนมปัง'].forEach((x, i) => { const rows = d.querySelectorAll('.row input[type=text]'); const r = rows[rows.length - 1]; r.value = x; r.dispatchEvent(new Event('input')); if (i < 2) addItem(editing, editing.items[editing.items.length - 1]); });
   d.querySelector('.row input[type=checkbox]').click(); return 1 })()""")
 a.run("editing.color = 'yellow'; editing.pinned = true; editing.labels = ['บ้าน']; flush(); closeEditor(false); 1")
-a.until("both notes saved", lambda: len(json.loads((a.profile / "notes.json").read_text())) == 2 and "yellow" in (a.profile / "notes.json").read_text())
-saved = json.loads((a.profile / "notes.json").read_text())
+a.until("both notes saved", lambda: len(json.loads((a.profile / "notes.json").read_text(encoding="utf-8"))) == 2 and "yellow" in (a.profile / "notes.json").read_text(encoding="utf-8"))
+saved = json.loads((a.profile / "notes.json").read_text(encoding="utf-8"))
 shopping = next(n for n in saved if n["title"] == "ซื้อของ")
 assert shopping["list"] and [i["text"] for i in shopping["items"]] == ["นม", "ไข่", "ขนมปัง"] and shopping["items"][0]["done"], shopping
 assert shopping["pinned"] and shopping["color"] == "yellow" and shopping["labels"] == ["บ้าน"], shopping
@@ -244,7 +244,7 @@ a.run("const q = document.querySelector('#q'); q.value = ''; q.dispatchEvent(new
 step("trash and restore")
 trip = next(n for n in saved if n["title"] == "ทริปเชียงใหม่")
 a.run(f"trash(notes.get('{trip['id']}')); 1")
-a.until("in the trash", lambda: any(n["trashed"] for n in json.loads((a.profile / "notes.json").read_text())))
+a.until("in the trash", lambda: any(n["trashed"] for n in json.loads((a.profile / "notes.json").read_text(encoding="utf-8"))))
 a.run("go('trash'); 1")
 a.shot("4-trash")
 a.run(f"change(notes.get('{trip['id']}'), {{trashed: 0}}); go('notes'); 1")
@@ -271,7 +271,7 @@ assert "IngUn Notes" in page, page
 a.until("connected", lambda: a.run("google") == "tester@gmail.com")
 a.until("the notes reach Google Drive", lambda: len([f for f in files.values() if f["meta"].get("appProperties", {}).get("ingun") == "note"]) == 2, 40)
 a.shot("6-settings")
-assert not (a.profile / "notes.json").read_text().count("g-refresh"), "no key among the notes"
+assert not (a.profile / "notes.json").read_text(encoding="utf-8").count("g-refresh"), "no key among the notes"
 
 step("a second device gets everything")
 b = App("b", theme="light")
