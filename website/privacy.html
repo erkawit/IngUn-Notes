@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว IngUn Notes</title>
+<meta name="description" content="IngUn Notes ใช้ข้อมูลอะไร เก็บไว้ที่ไหน และส่งไปที่ใด / What IngUn Notes does with your data">
+<meta property="og:title" content="นโยบายความเป็นส่วนตัว IngUn Notes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ingun-notes.vercel.app/privacy">
+<meta property="og:image" content="https://ingun-notes.vercel.app/img/og.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anuphan-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>.doc{max-width:760px;margin:0 auto;padding:40px 16px 64px}.doc h1{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 8px}.doc h2{font-size:21px;margin:32px 0 8px}.doc p,.doc li{line-height:1.75;margin:0 0 10px}.doc ul{padding-left:22px;margin:0}.doc a{color:var(--ac);text-decoration:underline}.doc article+article{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}</style>
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="/"><img src="img/logo.png" alt="" width="40" height="40"><span>IngUn <b>Notes</b></span></a>
+</div></header>
+<main class="in"><div class="doc">
+<article lang="th" id="th"><h1>นโยบายความเป็นส่วนตัว</h1><p>มีผลตั้งแต่ 1 มกราคม 2570 · <a href="#en">English</a></p>
+<h2>สรุป</h2><p>IngUn Notes เป็นแอพจดโน้ตที่ทำงานบนเครื่องของคุณ โน้ตอยู่ในเครื่องของคุณ และถ้าคุณเลือกเชื่อม จะอยู่ใน Google Drive ของคุณเอง IngUn Soft Tech ไม่มีเซิร์ฟเวอร์ที่รับหรือเก็บโน้ตของคุณ แอพไม่มีโฆษณาและไม่มีตัวติดตาม</p>
+<h2>บัญชี IngUn</h2><p>บัญชี IngUn ใช้ร่วมกันในทุกแอพของ IngUn Soft Tech และเก็บบนบริการฐานข้อมูล Supabase ของบริษัท</p><ul><li><b>ข้อมูลที่เก็บ:</b> อีเมล รหัสผ่านที่เข้ารหัสแล้วโดย Supabase และการตั้งค่าของ IngUn Notes ได้แก่ โทนสี ภาษา มุมมอง การเรียงโน้ต และการย้ายรายการที่ติ๊กแล้ว</li><li><b>ข้อมูลที่ไม่เก็บ:</b> โน้ต รายการ ป้ายกำกับ และข้อมูลจาก Google</li><li><b>การลบ:</b> ออกจากระบบได้ในแอพทุกเมื่อ หากต้องการลบบัญชี ให้ติดต่อตามช่องทางด้านล่าง หรือลบจากแอพของ IngUn ที่มีคำสั่งลบบัญชี</li></ul>
+<h2>Google Drive</h2><p>แอพเชื่อม Google Drive เมื่อคุณเลือกเท่านั้น การเข้าสู่ระบบทำในหน้าของ Google ในเบราว์เซอร์ แอพจึงไม่เห็นรหัสผ่านของคุณ</p><ul><li><b>สิทธิ์ที่ขอ:</b> <code>drive.file</code> ซึ่งเห็นและแก้ได้เฉพาะไฟล์ที่ IngUn Notes สร้างเอง แอพไม่เห็นไฟล์อื่นใน Drive ของคุณ</li><li><b>ข้อมูลที่เข้าถึง:</b> โฟลเดอร์ "IngUn Notes" และไฟล์โน้ตในนั้น รวมถึงอีเมลของบัญชี Google เพื่อแสดงว่าเชื่อมกับบัญชีใด</li><li><b>การใช้:</b> เพื่อเก็บโน้ตและดึงโน้ตมาแสดงบนเครื่องอื่นของคุณเท่านั้น โน้ตส่งตรงระหว่างเครื่องของคุณกับ Google ผ่านการเชื่อมต่อที่เข้ารหัส ไม่ผ่านเซิร์ฟเวอร์ของเรา</li><li><b>การเก็บ:</b> กุญแจที่ Google ให้เก็บไว้ในที่เก็บรหัสของเครื่อง (Credential Manager, Keychain หรือ Secret Service) หรือพื้นที่ส่วนตัวของแอพบน Android ที่ไม่ถูกสำรองข้อมูล</li><li><b>การเลิกใช้:</b> กดเลิกเชื่อมในหน้าตั้งค่า แอพจะคืนสิทธิ์ให้ Google ทันที คุณถอนสิทธิ์ได้ที่ <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> ด้วย โน้ตที่ลบถาวรในแอพจะไปอยู่ในถังขยะของ Google Drive อีก 30 วัน</li></ul>
+<h2>ข้อมูลจาก Google</h2><p>การใช้และการส่งต่อข้อมูลที่ IngUn Notes ได้รับจาก Google API เป็นไปตาม <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> รวมถึงข้อกำหนด Limited Use แอพไม่ใช้ข้อมูลนี้เพื่อโฆษณา ไม่ขาย ไม่ใช้ฝึกโมเดล AI และผู้พัฒนาไม่สามารถอ่านโน้ตของคุณได้</p>
+<h2>การเชื่อมต่ออื่นของแอพ</h2><p>แอพถาม GitHub ว่ามีรุ่นใหม่หรือไม่ ซึ่งปิดได้ในหน้าตั้งค่า GitHub เห็นเลข IP ของคุณเหมือนเว็บไซต์ทั่วไป แอพไม่ส่งข้อมูลการใช้งาน รายงานข้อผิดพลาด หรือข้อมูลเครื่องไปที่ใด</p>
+<h2>เว็บไซต์</h2><p>เว็บไซต์นี้จำธีมและภาษาไว้ในเบราว์เซอร์ของคุณ ไม่มีคุกกี้ติดตาม Vercel ซึ่งให้บริการเว็บอาจเก็บบันทึกการเข้าใช้ของตนเอง</p>
+<h2>ติดต่อและการเปลี่ยนแปลง</h2><p>สอบถามได้ที่ <a href="https://github.com/erkawit">GitHub ของผู้พัฒนา</a> หากนโยบายเปลี่ยน เราจะแก้หน้านี้พร้อมวันที่ใหม่</p></article>
+<article lang="en" id="en"><h1>Privacy policy</h1><p>In effect from 1 January 2027 · <a href="#th">ภาษาไทย</a></p>
+<h2>In short</h2><p>IngUn Notes is a notes app that runs on your own device. Your notes are on your device and, if you choose to connect it, in your own Google Drive. IngUn Soft Tech has no server that receives or keeps your notes. The app has no advertising and no trackers.</p>
+<h2>IngUn account</h2><p>The IngUn account is shared by every app of IngUn Soft Tech and kept on the company's Supabase database.</p><ul><li><b>Kept:</b> your email address, your password as hashed by Supabase, and the settings of IngUn Notes: theme, language, view, sort order and whether ticked items move down.</li><li><b>Not kept:</b> notes, lists, labels or any data from Google.</li><li><b>Deleting:</b> you can sign out in the app at any time. To delete the account, contact us below, or use an IngUn app that offers to delete it.</li></ul>
+<h2>Google Drive</h2><p>The app reaches Google Drive only if you choose to connect it. You sign in on Google's own page in your browser, so the app never sees your password.</p><ul><li><b>Permission:</b> <code>drive.file</code>, which sees and changes only the files that IngUn Notes made itself. The app cannot see any other file in your Drive.</li><li><b>Data accessed:</b> the folder "IngUn Notes" and the note files in it, and the email address of the Google account, to show which account is connected.</li><li><b>Use:</b> only to keep your notes and show them on your other devices. Notes travel directly between your device and Google over encrypted connections, never through our servers.</li><li><b>Storage:</b> the key Google gives is kept in your system's password store (Credential Manager, Keychain or Secret Service), or in the app's private storage on Android, which is never backed up.</li><li><b>Stopping:</b> press Disconnect in the settings and the app hands the permission back to Google at once. You can also remove it at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>. A note deleted for good in the app stays in the trash of Google Drive for 30 days.</li></ul>
+<h2>Google user data</h2><p>IngUn Notes' use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The app does not use this data for advertising, does not sell it or use it to train AI models, and the developer cannot read your notes.</p>
+<h2>Other connections the app makes</h2><p>The app asks GitHub whether there is a new version, which you can turn off in the settings. GitHub sees your IP address, as any website does. The app sends no usage data, crash reports or device details anywhere.</p>
+<h2>Website</h2><p>This website remembers your theme and language in your browser and sets no tracking cookies. Vercel, which serves the site, may keep access logs of its own.</p>
+<h2>Contact and changes</h2><p>Ask on <a href="https://github.com/erkawit">the developer's GitHub</a>. If this policy changes, this page is updated with a new date.</p></article>
+</div></main>
+<footer><div class="in"><p>IngUn Notes</p><a href="/">หน้าแรก / Home</a><a href="manual">คู่มือใช้งาน / User guide</a></div></footer>
+</body>
+</html>

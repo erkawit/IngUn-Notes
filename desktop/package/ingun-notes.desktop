@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=IngUn Notes
+Comment=Notes on every device, kept in your own Google Drive
+Comment[th]=จดโน้ตได้ทุกเครื่อง เก็บใน Google Drive ของคุณเอง
+Exec=ingun-notes
+Icon=ingun-notes
+Terminal=false
+Categories=Office;Utility;
+Keywords=note;notes;list;memo;โน้ต;
+StartupWMClass=ingun-notes

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IngUn Notes | แอพจดโน้ตสำหรับ Windows, Mac, Linux และ Android</title>
+<meta name="description" content="IngUn Notes แอพจดโน้ตและรายการที่ติ๊กได้ ปักหมุด ใส่สี ใส่ป้ายกำกับ ใช้ได้ทุกเครื่อง และเก็บโน้ตใน Google Drive ของคุณเอง ไม่เก็บบนเซิร์ฟเวอร์ของเรา">
+<meta property="og:title" content="IngUn Notes">
+<meta property="og:description" content="จดโน้ตได้ทุกเครื่อง เก็บใน Google Drive ของคุณเอง">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ingun-notes.vercel.app/">
+<meta property="og:image" content="https://ingun-notes.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anuphan-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 20h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol><symbol id="i-device" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="10" rx="1.500"/><path d="M1 17h18"/><rect x="17" y="9" width="6" height="11" rx="1.500"/></symbol><symbol id="i-drive" viewBox="0 0 24 24"><path d="M8 3h8l6 11-4 7H6l-4-7z"/><path d="M8 3l6 11h8M2 14h12l-6 7"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.500 2.500"/></symbol><symbol id="i-offline" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.6-8.960M10 5.500A6 6 0 0 1 18 9.500a4 4 0 0 1 2 7.400M3 3l18 18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<a class="skip" href="#main" data-i="skip">ข้ามไปเนื้อหา</a>
+<header><div class="in">
+  <a class="logo" href="#main"><img src="img/logo.png" alt="" width="40" height="40"><span>IngUn <b>Notes</b></span></a>
+  <nav><a href="#tour" data-i="n0">การใช้งาน</a><a href="#try" data-i="n1">ลองจด</a><a href="#sync" data-i="n2">ซิงค์ทุกเครื่อง</a><a href="#safety" data-i="n3">ความปลอดภัย</a><a href="#download" data-i="n4">ดาวน์โหลด</a><a href="manual" data-i="n5">คู่มือใช้งาน</a></nav>
+  <button class="tog" id="lang" type="button" lang="en">English</button>
+  <div class="seg" role="group" id="theme"><button type="button" data-t="light"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button><button type="button" data-t="dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="band hero"><div class="in">
+  <img class="mark lt" src="img/logo-full.webp" width="520" height="602" alt="IngUn Notes"><img class="mark dk" src="img/logo-full-dark.webp" width="520" height="602" alt="IngUn Notes">
+  <h1 data-i="h1">จดไว้ที่เดียว เปิดดูได้ทุกเครื่อง</h1>
+  <p class="lead" data-i="sub">IngUn Notes คือแอพจดโน้ตและรายการที่ติ๊กได้ สำหรับ Windows, Mac, Linux และ Android โน้ตของคุณเก็บใน Google Drive ของคุณเอง ไม่ได้อยู่บนเซิร์ฟเวอร์ของเรา</p>
+  <div class="dl" id="herodl"></div>
+  <p class="cap" id="dev" data-i="dev">แอพสร้างเสร็จแล้ว กำลังเตรียมเปิดให้ดาวน์โหลดรุ่นแรก</p>
+  <div class="stage">
+    <div class="laptop"><div class="lid"><div class="screen"><img class="lt" src="img/tour/desktop-1-notes-light.webp" width="1100" height="720" alt="IngUn Notes บนคอมพิวเตอร์ แสดงโน้ตแบบตาราง โทนสว่าง" data-alt="a1"><img class="dk" src="img/tour/desktop-1-notes-dark.webp" width="1100" height="720" alt="IngUn Notes บนคอมพิวเตอร์ แสดงโน้ตแบบตาราง โทนมืด" data-alt="a2"></div></div><div class="base"></div></div>
+    <div class="phone"><img class="lt" src="img/tour/phone-2-list-light.webp" width="412" height="880" alt="รายการซื้อของบน Android โทนสว่าง" data-alt="a3"><img class="dk" src="img/tour/phone-2-list-dark.webp" width="412" height="880" alt="รายการซื้อของบน Android โทนมืด" data-alt="a4"></div>
+  </div>
+  <p class="cap" data-i="cap">ภาพหน้าจอจริงของแอพพร้อมโน้ตตัวอย่าง ลองสลับโทนมืดและสว่างที่มุมขวาบน</p>
+</div></section>
+
+<section class="band tour tint" id="tour"><div class="in">
+  <h2 data-i="m1">ทำอะไรได้บ้างใน IngUn Notes</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="view" id="view">
+    <div class="shotbox" id="shot"></div>
+    <div class="about"><h3 id="tt"></h3><p id="tp"></p><dl id="tk"></dl></div>
+  </div>
+  <div class="tabs" id="devs" role="group"></div>
+  <p class="cap" data-i="m2">ภาพหน้าจอจริงจาก Linux ที่หน้าตาเหมือนบน Windows และ Mac และจากหน้าจอขนาดมือถือ</p>
+</div></section>
+
+<section class="band" id="try"><div class="in two">
+  <div><h2 data-i="t1">ลองจดรายการซื้อของตรงนี้</h2><p data-i="t2">พิมพ์แล้วกด Enter เพื่อเพิ่มรายการ ติ๊กแล้วรายการจะย้ายลงไปด้านล่าง เลือกสีพื้นได้ เหมือนในแอพจริง</p><p data-i="t3">ในแอพ โน้ตบันทึกเองทุกครั้งที่พิมพ์ ไม่ต้องกดบันทึก และถ้าลบผิด กดเลิกทำได้ทันที</p></div>
+  <div><div class="note" id="note"><h3 data-i="t4">ซื้อของเข้าบ้าน</h3><div id="items"></div><form id="add"><input type="text" id="item" maxlength="60" autocomplete="off"><button type="submit" data-i="t5">เพิ่ม</button></form><div class="swatch" id="swatch"></div></div><p class="say" id="say" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band tint" id="sync"><div class="in">
+  <h2 data-i="s1">โน้ตอยู่ใน Google Drive ของคุณ ไม่ใช่ของเรา</h2>
+  <p class="lead" style="margin-left:0" data-i="s2">เชื่อม Google Drive ครั้งเดียว แล้วโน้ตจะตามไปทุกเครื่องที่เข้าสู่ระบบบัญชี IngUn เดียวกัน ใช้ได้แม้ไม่มีเน็ต แล้วซิงค์เองเมื่อกลับมาออนไลน์</p>
+  <div class="flow">
+    <div class="card"><svg class="i" aria-hidden="true"><use href="#i-device"/></svg><b data-i="s3">เครื่องของคุณ</b><small data-i="s4">โน้ตทั้งหมดอยู่ในเครื่อง จดและค้นได้ทันที</small></div>
+    <div class="arrow" aria-hidden="true">⇄</div>
+    <div class="card"><svg class="i" aria-hidden="true"><use href="#i-drive"/></svg><b data-i="s5">Google Drive ของคุณ</b><small data-i="s6">โฟลเดอร์ "IngUn Notes" หนึ่งไฟล์ต่อหนึ่งโน้ต</small></div>
+    <div class="arrow" aria-hidden="true">⇄</div>
+    <div class="card"><svg class="i" aria-hidden="true"><use href="#i-device"/></svg><b data-i="s7">เครื่องอื่นของคุณ</b><small data-i="s8">Windows, Mac, Linux หรือ Android</small></div>
+  </div>
+  <table><thead><tr><th data-i="s9">ข้อมูล</th><th data-i="s10">เก็บที่ไหน</th></tr></thead><tbody>
+    <tr><td data-i="s11">โน้ตและรายการ</td><td data-i="s12">ในเครื่องของคุณ และใน Google Drive ของคุณเอง</td></tr>
+    <tr><td data-i="s13">การตั้งค่า เช่น โทนสี ภาษา มุมมอง</td><td data-i="s14">ในเครื่อง และในบัญชี IngUn เพื่อให้ทุกเครื่องเหมือนกัน</td></tr>
+    <tr><td data-i="s15">กุญแจเข้าบัญชี IngUn และ Google</td><td data-i="s16">ในที่เก็บรหัสของระบบ คือ Credential Manager บน Windows, Keychain บน Mac, Secret Service บน Linux และพื้นที่ส่วนตัวของแอพบน Android</td></tr>
+    <tr><td data-i="s17">รหัสผ่าน Google</td><td data-i="s18">ไม่ผ่านแอพเลย คุณเข้าสู่ระบบในหน้าของ Google เอง</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band" id="safety"><div class="in two top">
+  <div><h2 data-i="v0">โน้ตของคุณ อยู่ในมือคุณ</h2><p data-i="v0b">นี่คือสิ่งที่ IngUn Notes ทำและไม่ทำกับข้อมูลของคุณ</p>
+    <div class="know"><b data-i="v6">ควรรู้ก่อนใช้</b><p data-i="v6b">โน้ตใน Google Drive อยู่ในรูปไฟล์ข้อความธรรมดา ใครที่เข้าบัญชี Google ของคุณได้ก็เปิดอ่านได้ ควรเปิดการยืนยันสองขั้นตอนของ Google ไว้ และอย่าจดรหัสผ่านไว้ในโน้ต</p></div>
+    <p class="more"><a id="sums" data-i="v7">ดูค่า SHA-256 ของรุ่นนี้</a><a href="privacy" data-i="v8">นโยบายความเป็นส่วนตัว</a></p></div>
+  <ul class="facts">
+    <li><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><div><h3 data-i="v1">แอพเห็นเฉพาะไฟล์ที่แอพสร้าง</h3><p data-i="v1b">แอพขอสิทธิ์ Google Drive แบบเห็นเฉพาะไฟล์ของตัวเอง จึงไม่เห็นเอกสาร รูป หรือไฟล์อื่นใน Drive ของคุณ และ Google จัดเป็นสิทธิ์แบบไม่ละเอียดอ่อน</p></div></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><div><h3 data-i="v2">ไม่มีโน้ตบนเซิร์ฟเวอร์ของเรา ไม่มีตัวติดตาม</h3><p data-i="v2b">บัญชี IngUn เก็บแค่อีเมลและการตั้งค่าของแอพ แอพไม่มีโฆษณา และไม่ส่งข้อมูลการใช้งานมาให้เรา</p></div></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><div><h3 data-i="v3">กุญแจเก็บในที่เก็บรหัสของเครื่อง</h3><p data-i="v3b">กุญแจเข้าบัญชีเก็บด้วยระบบของเครื่องเอง ไม่เขียนลงไฟล์ธรรมดา เมื่อเลิกเชื่อม Google Drive แอพจะคืนสิทธิ์ให้ Google ทันที</p></div></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><div><h3 data-i="v4">แก้พร้อมกันสองเครื่อง ข้อความไม่หาย</h3><p data-i="v4b">ถ้าโน้ตเดียวกันถูกแก้บนสองเครื่องก่อนซิงค์ แอพเก็บไว้ทั้งสองแบบ และบอกว่าอันไหนเป็นสำเนา โน้ตที่ลบถาวรไปอยู่ในถังขยะของ Google Drive อีก 30 วัน</p></div></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><div><h3 data-i="v5">ตรวจสอบได้ทุกไฟล์</h3><p data-i="v5b">เขียนด้วย Rust ทุกไฟล์ดาวน์โหลดมีค่า SHA-256 ให้เทียบ และไลบรารีที่ใช้ถูกตรวจหาช่องโหว่ทุกครั้งที่สร้างแอพ</p></div></li>
+  </ul>
+</div></section>
+
+<section class="band tint" id="download"><div class="in"><h2 data-i="d1">ดาวน์โหลด IngUn Notes</h2><p class="meta" data-i="d2">ใช้ฟรี แอพแจ้งเมื่อมีรุ่นใหม่ในหน้าตั้งค่า</p>
+  <div class="get">
+    <div class="card"><h3>Windows</h3><p class="meta" id="mw"></p><div class="dl" id="dw"></div><p class="meta alt" id="zip" hidden><a data-i="w3">รุ่นพกพา ไม่ต้องติดตั้ง</a></p><ol><li data-i="w1">ดาวน์โหลดแล้วเปิดไฟล์</li><li><a href="#first-open" data-i="w2">ถ้ามีหน้าต่างสีน้ำเงินเตือน ดูวิธีเปิดครั้งแรก</a></li></ol></div>
+    <div class="card"><h3>Mac</h3><p class="meta" id="mm"></p><div class="dl" id="dm"></div><ol><li data-i="k1">เปิดไฟล์ .dmg แล้วลากไอคอนไปที่ Applications</li><li><a href="#first-open" data-i="k2">ถ้า Mac ไม่ให้เปิด ดูวิธีเปิดครั้งแรก</a></li></ol></div>
+    <div class="card"><h3>Linux</h3><p class="meta" id="ml"></p><div class="dl" id="dx"></div><p class="meta alt" id="tgz" hidden><a data-i="x3">ไฟล์ .tar.gz สำหรับ Linux อื่น</a></p><ol><li data-i="x1">Ubuntu หรือ Debian: เปิดไฟล์ .deb แล้วกดติดตั้ง</li><li data-i="x2">Linux อื่น: แตกไฟล์ .tar.gz แล้วรัน install.sh</li></ol></div>
+    <div class="card"><h3>Android</h3><p class="meta" id="ma"></p><div class="dl" id="da"></div><ol><li data-i="a1">ดาวน์โหลดไฟล์ APK แล้วแตะเพื่อเปิด</li><li data-i="a2">ถ้าเครื่องถาม ให้อนุญาตเบราว์เซอร์ติดตั้งแอพ แล้วปิดสิทธิ์นี้ได้หลังติดตั้งเสร็จ</li></ol></div>
+  </div>
+  <div class="first" id="first-open"><h3 data-i="o0">เปิดครั้งแรกแล้วเครื่องเตือน ทำอย่างไร</h3><p class="meta" data-i="o1">คำเตือนนี้ขึ้นเพราะตัวติดตั้งยังไม่มีใบรับรองผู้เผยแพร่จาก Microsoft หรือ Apple ไม่ได้แปลว่าพบไวรัส ให้เปิดเฉพาะไฟล์ที่ดาวน์โหลดจากหน้านี้</p>
+    <div class="get duo">
+      <div class="card"><h4>Windows</h4><ol><li data-i="o9">เปิดไฟล์ติดตั้ง ถ้ามีหน้าต่างสีน้ำเงินขึ้นว่า Windows protected your PC ให้กด More info</li><li data-i="o10">ตรวจว่าชื่อไฟล์คือ IngUn-Notes-Setup-x64.exe แล้วกด Run anyway</li><li data-i="o11">ทำตามตัวติดตั้งจนเสร็จ แอพรวมทุกอย่างที่ต้องใช้ไว้แล้ว ไม่ต้องลง Visual C++ เพิ่ม</li></ol>
+        <div class="demo blue" aria-hidden="true" lang="en"><b>Windows protected your PC</b><div><span>App: IngUn-Notes-Setup-x64.exe</span><i>Run anyway</i></div></div></div>
+      <div class="card"><h4>Mac</h4><ol><li data-i="o2">เปิดแอพหนึ่งครั้ง เมื่อ Mac แจ้งว่าเปิดไม่ได้ ให้กด Done</li><li data-i="o3">เปิดเมนู Apple เลือก System Settings แล้วเลือก Privacy &amp; Security</li><li data-i="o4">ที่หัวข้อ Security ให้กด Open Anyway แล้วใส่รหัสผ่านของเครื่อง</li></ol>
+        <div class="demo" aria-hidden="true" lang="en"><b>Security</b><div><span>“IngUn Notes” was blocked to protect your Mac.</span><i>Open Anyway</i></div></div></div>
+    </div><p class="cap" data-i="o12">ภาพหน้าต่างเป็นภาพจำลอง ข้อความจริงอาจต่างกันตามรุ่นและภาษาของเครื่อง</p></div>
+</div></section>
+<section class="band give" id="donate"><div class="in"><img src="img/logo.png" alt="" width="72" height="72" loading="lazy"><p data-i="dn">กาแฟ 1 แก้วต่อเวลาให้ไปต่อ...</p><a class="btn" href="https://buymeacoffee.com/erkawit" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg><span data-i="db">Donate ผ่าน Buy Me a Coffee</span></a></div></section>
+</main>
+<footer><div class="in"><p>IngUn Notes · <a href="https://ingun-soft-tech.vercel.app">IngUn Soft Tech</a></p><a href="manual" data-i="f1">คู่มือใช้งาน</a><a href="privacy" data-i="f2">นโยบายความเป็นส่วนตัว</a><a id="src" hidden data-i="src">ซอร์สโค้ดบน GitHub</a><a href="#main" data-i="top">กลับขึ้นบน</a></div></footer>
+<script src="release.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

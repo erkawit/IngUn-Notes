@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_browser">ไม่มีเบราว์เซอร์สำหรับเปิดหน้านี้</string>
+    <string name="share_with">แชร์โน้ต</string>
+</resources>
