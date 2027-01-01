@@ -3,11 +3,13 @@
   "notes": {
     "th": [
       "รุ่นแรกของ IngUn Notes: จดโน้ตและรายการ ปักหมุด ใส่สีและป้ายกำกับ เก็บถาวร ถังขยะ 30 วัน และค้นหา",
-      "ซิงค์โน้ตผ่าน Google Drive ของคุณเอง และซิงค์การตั้งค่าผ่านบัญชี IngUn"
+      "ซิงค์โน้ตผ่าน Google Drive ของคุณเอง และซิงค์การตั้งค่าผ่านบัญชี IngUn",
+      "รุ่นนี้มีสำหรับ Windows, Mac และ Linux ส่วน Android จะตามมาในรุ่นถัดไป"
     ],
     "en": [
       "The first version of IngUn Notes: notes and lists, pins, colours, labels, archive, a 30-day trash and search",
-      "Notes sync through your own Google Drive, settings through your IngUn account"
+      "Notes sync through your own Google Drive, settings through your IngUn account",
+      "This version is for Windows, Mac and Linux. Android follows in the next version."
     ]
   }
 }
