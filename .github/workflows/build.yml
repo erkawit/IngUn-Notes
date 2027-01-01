@@ -185,27 +185,36 @@ jobs:
           INGUN_KEYSTORE_PASSWORD: ${{ secrets.INGUN_KEYSTORE_PASSWORD }}
           INGUN_KEY_ALIAS: ${{ secrets.INGUN_KEY_ALIAS }}
         run: |
+          # The release gets an Android app only when it is signed with the real key. Without one the app is still
+          # built and checked, but left out, because an app signed with a passing key could never be updated.
+          signed=
           if [ -n "$INGUN_KEYSTORE_DATA" ]; then
             # A secret pasted from the clipboard can carry spaces, quotes or Windows line ends, which base64 rejects.
             data=$(printf '%s' "$INGUN_KEYSTORE_DATA" | tr -d ' \t\r\n"\047')
             # Only sizes and counts are printed, never the secret itself.
             echo "INGUN_KEYSTORE_DATA: ${#data} characters, $(printf '%s' "$data" | tr -d 'A-Za-z0-9+/=' | wc -c) outside base64, starts like a keystore: $(case "$data" in MII*|/u3+7Q*) echo yes;; *) echo no;; esac)"
             printf '%s' "$data" | base64 -d -i > "$RUNNER_TEMP/release.jks" 2>/dev/null || true
-            keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$INGUN_KEYSTORE_PASSWORD" > /dev/null 2>&1 \
-              || { echo "::error::INGUN_KEYSTORE_DATA does not hold a keystore that INGUN_KEYSTORE_PASSWORD opens. Copy the base64 text of the .jks file again, or check the password."; exit 1; }
-            keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$INGUN_KEYSTORE_PASSWORD" -alias "$INGUN_KEY_ALIAS" > /dev/null \
-              || { echo "::error::The keystore opens, but it has no key named by INGUN_KEY_ALIAS."; exit 1; }
-            export INGUN_KEYSTORE="$RUNNER_TEMP/release.jks"
+            if ! keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$INGUN_KEYSTORE_PASSWORD" > /dev/null 2>&1; then
+              echo "::warning::INGUN_KEYSTORE_DATA does not hold a keystore that INGUN_KEYSTORE_PASSWORD opens, so the release has no Android app. A real key file is 2 KB or more, about 3,400 characters of base64."
+            elif ! keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$INGUN_KEYSTORE_PASSWORD" -alias "$INGUN_KEY_ALIAS" > /dev/null 2>&1; then
+              echo "::warning::The keystore opens, but it has no key named by INGUN_KEY_ALIAS, so the release has no Android app."
+            else
+              export INGUN_KEYSTORE="$RUNNER_TEMP/release.jks"
+              signed=1
+            fi
+          else
+            echo "::warning::INGUN_KEYSTORE_DATA is not set, so the release has no Android app."
           fi
           ./gradlew --console=plain :app:lintRelease :app:assembleRelease || { cat app/build/reports/lint-results-release.txt 2>/dev/null; exit 1; }
-          mkdir -p ../dist
-          cp app/build/outputs/apk/release/app-release.apk ../dist/IngUn-Notes-Android.apk
           rm -f "$RUNNER_TEMP/release.jks"
+          mkdir -p ../dist
+          if [ -n "$signed" ]; then cp app/build/outputs/apk/release/app-release.apk ../dist/IngUn-Notes-Android.apk; fi
           ls -l ../dist
       - uses: actions/upload-artifact@v7
         with:
           name: android
           path: dist
+          if-no-files-found: ignore
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -223,11 +232,7 @@ jobs:
           pattern: "{windows,macos,linux,android}"
           merge-multiple: true
           path: dist
-      # An app signed with a passing debug key could never be updated, so it is not published.
-      - name: Leave out Android when it has no signing key
-        env:
-          INGUN_KEYSTORE_DATA: ${{ secrets.INGUN_KEYSTORE_DATA }}
-        run: if [ -z "$INGUN_KEYSTORE_DATA" ]; then rm -f dist/*.apk; fi
+      # The android job leaves out its app when there is no usable signing key, and update.py skips what is missing.
       - name: Describe it for the apps that look for updates
         run: |
           python3 package/update.py dist "${GITHUB_REF_NAME#v}" notes.md
