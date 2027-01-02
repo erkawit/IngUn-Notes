@@ -44,7 +44,7 @@ const icon = k => { const s = document.createElementNS("http://www.w3.org/2000/s
 if (!R.published) for (const p of [R.windows, R.mac, R.linux, R.android]) p.url = p.portable = p.tgz = "";
 const button = (box, p, label) => {
   const e = el(p.url ? "a" : "p", p.url ? "btn" : "wait");
-  if (p.url) { e.href = p.url; e.append(icon("down"), label) } else e.append(icon("clock"), L("กำลังเตรียมไฟล์ให้ดาวน์โหลด", "The download is being prepared"));
+  if (p.url) { e.href = p.url; e.append(icon("down"), label) } else e.append(icon("clock"), R.published ? L("จะมาในรุ่นถัดไป", "Coming in the next version") : L("กำลังเตรียมไฟล์ให้ดาวน์โหลด", "The download is being prepared"));
   $(box).replaceChildren(e);
 };
 const downloads = () => {
@@ -57,7 +57,7 @@ const downloads = () => {
   button("herodl", R[os], L("ดาวน์โหลดสำหรับ " + names[os], "Download for " + names[os]));
   $("dev").hidden = R.published;
   const meta = (id, text) => $(id).textContent = L(`รุ่น ${R.version}`, `Version ${R.version}`) + (text ? " · " + text : "");
-  meta("mw", "Windows 10, 11 (64-bit)"); meta("mm", "macOS 12+"); meta("ml", L("Ubuntu 22.04+, Debian 12+", "Ubuntu 22.04+, Debian 12+")); meta("ma", "Android 8+");
+  meta("mw", "Windows 10, 11 (64-bit)"); meta("mm", "macOS 12+"); meta("ml", L("Ubuntu 22.04+, Debian 12+", "Ubuntu 22.04+, Debian 12+")); if (R.android.url || !R.published) meta("ma", "Android 8+"); else $("ma").textContent = "Android 8+";
   $("zip").hidden = !R.windows.portable; if (R.windows.portable) $("zip").firstElementChild.href = R.windows.portable;
   $("tgz").hidden = !R.linux.tgz; if (R.linux.tgz) $("tgz").firstElementChild.href = R.linux.tgz;
   $("sums").hidden = !R.published; $("sums").href = R.sums;
